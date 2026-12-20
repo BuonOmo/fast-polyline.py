@@ -1,3 +1,9 @@
+## v0.4.1 (2026-12-20)
+
+### Fix
+
+- **docs**: correct version number
+
 ## v0.4.0 (2026-12-20)
 
 ### Feat
