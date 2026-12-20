@@ -6,29 +6,30 @@
 
 Implementation of the [Google polyline algorithm][algorithm].
 
-Up to 72x faster than the [polyline package][polyline].
+Up to 79x faster than the [polyline package][polyline].
 
 ## Benchmark
 
 `make bench` made on a Apple M1 computer.
 
+uv sync --reinstall-package fast_polyline
 
 ### encode
 
 ```
-fast_polyline:	0.7458ns
-polyline-rs:	1.2823ns
-polyline:	53.87ns
-fast_polyline is 72.2 times faster.
+fast_polyline:	0.68957ns
+polyline-rs:	1.3073ns
+polyline:	55.0ns
+fast_polyline is 79.8 times faster.
 ```
 
 ### decode
 
 ```
-fast_polyline:	1.9424ns
-polyline-rs:	1.7173ns
-polyline:	34.368ns
-fast_polyline is 17.7 times faster.
+fast_polyline:	1.8117ns
+polyline-rs:	1.7567ns
+polyline:	34.503ns
+fast_polyline is 19.0 times faster.
 ```
 
 

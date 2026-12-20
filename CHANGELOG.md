@@ -1,3 +1,15 @@
+## v0.4.0 (2026-12-20)
+
+### Feat
+
+- METH_FASTCALL rather than METH_VARARGS
+- PyMem pool instead of malloc/free
+- allow any iterable
+
+### Fix
+
+- report correct error for high value char
+
 ## v0.3.1 (2026-12-20)
 
 ### Fix
