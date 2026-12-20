@@ -41,10 +41,8 @@ README.md: bin/generate_readme bin/resources/README.md.in pyproject.toml perf/be
 	bin/generate_readme
 
 .PHONY: publish
-publish: bump test README.md ## Publish to pypi.org
-	$(PYTHON) -m pip install --upgrade build twine
-	$(PYTHON) -m build
-	$(PYTHON) -m twine upload dist/*
+build: ## Prepare build for publishing.
+	uv build
 
 ##@ C extension
 

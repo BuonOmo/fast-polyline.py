@@ -4,7 +4,7 @@
 
 Implementation of the [Google polyline algorithm][algorithm].
 
-Up to 92x faster than the [polyline package][polyline].
+Up to 39x faster than the [polyline package][polyline].
 
 ## Benchmark
 
@@ -14,19 +14,19 @@ Up to 92x faster than the [polyline package][polyline].
 ### encode
 
 ```
-fast_polyline:	5.8548ms
-polyline-rs:	13.3ms
-polyline:	539.69ms
-fast_polyline is 92.2 times faster.
+fast_polyline:	16.315ms
+polyline-rs:	13.463ms
+polyline:	640.82ms
+fast_polyline is 39.3 times faster.
 ```
 
 ### decode
 
 ```
-fast_polyline:	20.426ms
-polyline-rs:	18.138ms
-polyline:	342.44ms
-fast_polyline is 16.8 times faster.
+fast_polyline:	20.392ms
+polyline-rs:	18.119ms
+polyline:	343.83ms
+fast_polyline is 16.9 times faster.
 ```
 
 
@@ -39,7 +39,7 @@ pip install fast_polyline
 or in your `requirements.txt`:
 
 ```ruby
-fast_polyline~=0.3.0
+fast_polyline~=0.3.1
 ```
 
 ## Usage
