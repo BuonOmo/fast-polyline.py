@@ -25,6 +25,11 @@ test: ext ## Runs tests
 	uv run pytest -q
 	uv run python -m doctest README.md src/fast_polyline.py
 
+.PHONY: test-debug
+test-debug: ## Runs tests against an extension built with C asserts enabled
+	CFLAGS=-UNDEBUG uv sync --reinstall-package fast_polyline
+	uv run --no-sync pytest -q; status=$$?; uv sync --reinstall-package fast_polyline; exit $$status
+
 .PHONY: format
 format: ## Format python syntax
 	uv run ruff format
