@@ -1,0 +1,19 @@
+name: setup
+description: setup uv and install extension.
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        version: latest-known
+        require-checksums: true
+
+    - name: Set up Python
+      run: uv python install
+      shell: bash
+
+    - name: Install dependencies and build the C extension
+      run: make ext
+      shell: bash
