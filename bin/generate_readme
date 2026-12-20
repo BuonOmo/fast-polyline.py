@@ -1,7 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 
 import os
 import subprocess
+import tomllib
 from string import Template
 
 here = os.path.abspath(os.path.dirname(__file__))
@@ -22,9 +23,6 @@ bench_result = subprocess.run(
 	text=True,
 	check=False,
 ).stdout.replace('#', '###')
-
-
-import tomllib
 
 with open(os.path.join(here, '..', 'pyproject.toml'), 'rb') as f:
 	current_version = tomllib.load(f)['project']['version']
