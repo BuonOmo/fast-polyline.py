@@ -12,5 +12,5 @@ clangd_config = f"""CompileFlags:
 	- -I{include}
 """
 
-with open(here.parent / ".clangd", "w") as f:
+with open(here.parent / '.clangd', 'w') as f:
 	f.write(clangd_config)

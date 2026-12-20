@@ -25,7 +25,9 @@ bench_result = subprocess.run(
 	check=False,
 ).stdout.replace('#', '###')
 
-times_faster = re.search(r'fast_polyline is ([\d]+)([\d.]*) times faster', bench_result).group(1)
+times_faster = re.search(
+	r'fast_polyline is ([\d]+)([\d.]*) times faster', bench_result
+).group(1)
 
 with open(os.path.join(here, '..', 'pyproject.toml'), 'rb') as f:
 	current_version = tomllib.load(f)['project']['version']

@@ -21,7 +21,12 @@ version_provider = "pep621"
 update_changelog_on_bump = true
 major_version_zero = true
 
+[tool.ruff]
+extend-include = ["bin/generate_clangd", "bin/generate_readme"]
+
 [tool.ruff.format]
+docstring-code-line-length = 60
+docstring-code-format = true
 indent-style = "tab"
 quote-style = "single"
 

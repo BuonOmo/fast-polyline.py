@@ -7,12 +7,14 @@ Implementation of the `Google polyline algorithm
 .. testsetup::
 	>>> import fast_polyline
 
-.. code-block:: language-python
-    >>> fast_polyline.encode([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]])
-    '_p~iF~ps|U_ulLnnqC_mqNvxq`@'
 
-    >>> fast_polyline.decode('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
-    [(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
+>>> fast_polyline.encode(
+...     [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]
+... )
+'_p~iF~ps|U_ulLnnqC_mqNvxq`@'
+
+>>> fast_polyline.decode('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
+[(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
 
 You can set an arbitrary precision for your coordinates to be
 encoded/decoded. It may be from 1 to 13 decimal digits. However,
