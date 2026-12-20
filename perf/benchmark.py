@@ -2,6 +2,7 @@
 Benchmark to compare with existing libraries.
 """
 
+import functools
 import sys
 import timeit
 
@@ -44,8 +45,9 @@ def bench(title, method, arg):
 		print(f'\n# {title}\n')
 
 	fp_ms, p_ms, prs_ms = [
-		1_000 * timeit.timeit(lambda: getattr(lib, method)(arg), number=10_000)
-		for lib in (fast_polyline, polyline, polyline_rs)
+		1_000
+		* timeit.timeit(functools.partial(getattr(polylib, method), arg), number=10_000)
+		for polylib in (fast_polyline, polyline, polyline_rs)
 	]
 
 	if not is_tty:

@@ -28,6 +28,16 @@ Changelog = "https://github.com/BuonOmo/fast-polyline.py/blob/main/CHANGELOG.md"
 requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
+[dependency-groups]
+dev = [
+    "commitizen>=3.31.0",
+    "polyline>=2.0.5",
+    "polyline-rs>=1.5.0",
+    "pytest>=7.4.4",
+    "pytest-codspeed>=5.1.0",
+    "ruff>=0.17.8",
+]
+
 [tool.commitizen]
 gpg_sign = true
 name = "cz_conventional_commits"
@@ -46,15 +56,9 @@ docstring-code-format = true
 indent-style = "tab"
 quote-style = "single"
 
-[dependency-groups]
-dev = [
-    "commitizen>=3.31.0",
-    "polyline>=2.0.5",
-    "polyline-rs>=1.5.0",
-    "pytest>=7.4.4",
-    "pytest-codspeed>=5.1.0",
-    "ruff>=0.17.8",
-]
+[tool.ty.environment]
+python = ".venv"
+python-version = "3.15"
 
 [tool.uv]
 cache-keys = [

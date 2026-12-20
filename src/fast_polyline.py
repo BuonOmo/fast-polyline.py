@@ -25,7 +25,7 @@ encoded/decoded. It may be from 1 to 13 decimal digits. However,
         :alt: Coordinate Precision explained by XKC
 """
 
-from typing import Iterable, List, Tuple
+from collections.abc import Iterable
 
 import fast_polyline_ext
 
@@ -41,7 +41,7 @@ def encode(coordinates: Coordinates, precision: int = 5) -> str:
 	return fast_polyline_ext.encode(coordinates, precision)
 
 
-def decode(polyline: str, precision: int = 5) -> List[Tuple[float, float]]:
+def decode(polyline: str, precision: int = 5) -> list[tuple[float, float]]:
 	"""
 	Decode a Polyline into a list of (lat, lng)
 	coordinate tuples
@@ -49,4 +49,4 @@ def decode(polyline: str, precision: int = 5) -> List[Tuple[float, float]]:
 	return fast_polyline_ext.decode(polyline, precision)
 
 
-__all__ = ['encode', 'decode']
+__all__ = ['decode', 'encode']
