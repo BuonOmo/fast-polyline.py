@@ -3,6 +3,7 @@
 import os
 import subprocess
 import tomllib
+import re
 from string import Template
 
 here = os.path.abspath(os.path.dirname(__file__))
@@ -24,6 +25,8 @@ bench_result = subprocess.run(
 	check=False,
 ).stdout.replace('#', '###')
 
+times_faster = re.search(r'fast_polyline is ([\d]+)([\d.]*) times faster', bench_result).group(1)
+
 with open(os.path.join(here, '..', 'pyproject.toml'), 'rb') as f:
 	current_version = tomllib.load(f)['project']['version']
 
@@ -32,6 +35,7 @@ with open(os.path.join(here, 'resources', 'README.md.in')) as f:
 
 result = template.substitute(
 	computer_info=computer_info,
+	times_faster=times_faster,
 	bench_result=bench_result,
 	current_version=current_version,
 )

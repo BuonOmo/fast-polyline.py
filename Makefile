@@ -31,7 +31,7 @@ format: ## Format python syntax
 
 .PHONY: bench
 bench: ext ## Run the benchmark
-	$(PYTHON) perf/benchmark.py
+	@$(PYTHON) perf/benchmark.py
 
 .PHONY: bump
 bump: ## Bump version and update changelog
