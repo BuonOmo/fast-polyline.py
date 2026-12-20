@@ -33,7 +33,6 @@ POINTS = [
 ]
 # fmt: on
 
-
 def bench(title, method, arg):
 	"""
 	Run the comparison and print the results.
@@ -44,18 +43,24 @@ def bench(title, method, arg):
 	else:
 		print(f'\n# {title}\n')
 
-	fp_ms, p_ms, prs_ms = [
-		1_000
-		* timeit.timeit(functools.partial(getattr(polylib, method), arg), number=10_000)
-		for polylib in (fast_polyline, polyline, polyline_rs)
+	def stats(lib):
+		repeat = 3
+		n = 10_000
+		times = timeit.repeat(functools.partial(getattr(lib, method), arg), repeat=repeat, number=n)
+		return min(times) / n * 1_000_000
+
+
+	fp_ns, p_ns, prs_ns = [
+		stats(lib)
+		for lib in (fast_polyline, polyline, polyline_rs)
 	]
 
 	if not is_tty:
 		print('```')
-	print(f'fast_polyline:\t{fp_ms:.5}ms')
-	print(f'polyline-rs:\t{prs_ms:.5}ms')
-	print(f'polyline:\t{p_ms:.5}ms')
-	print(f'fast_polyline is {p_ms / fp_ms:.3} times faster.')
+	print(f'fast_polyline:\t{fp_ns:.5}ns')
+	print(f'polyline-rs:\t{prs_ns:.5}ns')
+	print(f'polyline:\t{p_ns:.5}ns')
+	print(f'fast_polyline is {p_ns / fp_ns:.3} times faster.')
 	if not is_tty:
 		print('```')
 
