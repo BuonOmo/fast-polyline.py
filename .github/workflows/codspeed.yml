@@ -3,7 +3,7 @@ name: CodSpeed
 on:
   push:
     branches:
-      - "main"
+      - 'main'
   pull_request:
   # `workflow_dispatch` allows CodSpeed to trigger backtest
   # performance analysis in order to generate initial data.
@@ -22,10 +22,10 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
       - name: Install dependencies and build the C extension
-        run: pip install -e ".[dev]"
+        run: make ext
 
       - name: Run benchmarks
         uses: CodSpeedHQ/action@v5
