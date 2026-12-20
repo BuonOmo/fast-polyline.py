@@ -1,3 +1,19 @@
+## v0.3.1 (2026-12-20)
+
+### Fix
+
+- **ci**: use uv for pytest
+- **ci**: install uv
+- **ci**: use makefile to build codspeed
+
+### Refactor
+
+- reflect polyline-rs api changes
+
+### Perf
+
+- **ext**: speed up encode/decode in the C extension
+
 ## v0.3.0 (2026-10-06)
 
 ### Feat
