@@ -1,21 +1,11 @@
 [project]
 name = "fast_polyline"
 description = "Fast & Easy Google Polylines"
-license = {text = "MIT"}
-authors = [{name = "Ulysse Buonomo", email = "buonomo.ulysse@gmail.com"}]
+license = "MIT"
+authors = [{ name = "Ulysse Buonomo", email = "buonomo.ulysse@gmail.com" }]
 keywords = ["compression", "geometry", "polyline"]
 version = "0.3.0"
-requires-python = ">=3.8"
-
-[project.optional-dependencies]
-dev = [
-    "polyline~=2.0",
-    "polyline-rs~=1.5",
-    "pylint~=2.17",
-    "pytest~=7.4",
-    "pytest-codspeed~=5.0",
-    "commitizen~=3.5"
-]
+requires-python = ">=3.9"
 
 [build-system]
 requires = ["setuptools >= 77.0.3"]
@@ -33,3 +23,24 @@ major_version_zero = true
 [tool.ruff.format]
 indent-style = "tab"
 quote-style = "single"
+
+[dependency-groups]
+dev = [
+    "commitizen>=3.31.0",
+    "polyline>=2.0.5",
+    "polyline-rs>=1.5.0",
+    "pytest>=7.4.4",
+    "pytest-codspeed>=5.1.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "src/**/*.c" },
+]
+default-groups = ["dev"]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.11" }

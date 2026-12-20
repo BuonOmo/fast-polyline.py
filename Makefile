@@ -1,5 +1,5 @@
-ALL_TARGETS = $(wildcard src/*.c) pyproject.toml setup.py
-PYTHON = @python3
+ALL_TARGETS = $(wildcard src/*.c) $(wildcard src/*.py) pyproject.toml setup.py
+PYTHON = uv run python
 
 ##@ Utility
 
@@ -22,11 +22,11 @@ console: ext ## Runs the Python REPL with fast_polyline
 
 .PHONY: test
 test: ext ## Runs tests
-	$(PYTHON) -m pytest -q
+	uv run pytest -q
 
-.PHONY: lint
-lint: ## Checks python syntax
-	$(PYTHON) -m pylint *.py perf/*.py
+.PHONY: format
+format: ## Format python syntax
+	uv run ruff format
 
 .PHONY: bench
 bench: ext ## Run the benchmark
@@ -48,18 +48,17 @@ publish: bump test README.md ## Publish to pypi.org
 ##@ C extension
 
 src/fast_polyline_ext.*.so: $(ALL_TARGETS)
-	$(PYTHON) -m pip install -e .[dev] -q
+	uv sync --reinstall-package fast_polyline
 
 .PHONY: ext
 ext: src/fast_polyline_ext.*.so ## Compiles the C extension
 
 .clangd:
-	@echo "CompileFlags:\n  Add:\n$$(\
-		pkg-config --cflags python-3.10 | tr ' ' "\0" | xargs -0 -I{} echo '    - {}'\
-	)" > .clangd
+	bin/generate_clangd
 
 .PHONY: setup-clang
-setup-clang: .clangd # Setup clangd for C/C++ development
+setup-clang: ## Setup clangd for C/C++ development
+	bin/generate_clangd
 
 .PHONY: clean
 clean: ## Cleans compiled stuff
