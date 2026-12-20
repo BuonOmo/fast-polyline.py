@@ -45,13 +45,12 @@ fast_polyline~=0.3.0
 ## Usage
 
 ```python
-import fast_polyline
+>>> import fast_polyline
+>>> fast_polyline.encode([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]])
+'_p~iF~ps|U_ulLnnqC_mqNvxq`@'
+>>> fast_polyline.decode('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
+[(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
 
-fast_polyline.encode([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]])
-# => "_p~iF~ps|U_ulLnnqC_mqNvxq`@"
-
-fast_polyline.decode('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
-# => [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]
 ```
 
 ## Advanced usage
@@ -59,14 +58,16 @@ fast_polyline.decode('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
 **Use a different precision**
 
 Default precision is `5` decimals, to use a precision of `6`:
-```ruby
-fast_polyline.encode([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]], 6)
-# => "_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI"
 
-fast_polyline.decode("_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI", 6)
-# => [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]
+```python
+>>> fast_polyline.encode([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]], 6)
+'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI'
+>>> fast_polyline.decode('_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 6)
+[(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
+
 ```
-The precision max is `13`. And I advanced against using it
+
+The precision max is `13`. And I advise against using it
 since [it is already way too precise][xkcd].
 
 `Encoder` and `Decoder` modules are deprec

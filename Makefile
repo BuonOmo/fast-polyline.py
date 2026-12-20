@@ -23,6 +23,7 @@ console: ext ## Runs the Python REPL with fast_polyline
 .PHONY: test
 test: ext ## Runs tests
 	uv run pytest -q
+	uv run python -m doctest README.md src/fast_polyline.py
 
 .PHONY: format
 format: ## Format python syntax
