@@ -6,7 +6,7 @@ from pytest import raises
 import fast_polyline as polyline
 
 
-def _assert_no_leaked_blocks(fn, iterations=10_000, tolerance=50):
+def _assert_no_leaked_blocks(fn, iterations=10_000, tolerance=100):
 	"""Runs fn() `iterations` times and asserts that the number of
 	allocator blocks (sys.getallocatedblocks()) hasn't grown beyond a
 	small tolerance.

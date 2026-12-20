@@ -34,15 +34,11 @@ bench: ext ## Run the benchmark
 	@$(PYTHON) perf/benchmark.py
 
 .PHONY: bump
-bump: ## Bump version and update changelog
+bump: README.md ## Bump version and update changelog
 	$(PYTHON) -m commitizen bump
 
 README.md: bin/generate_readme bin/resources/README.md.in pyproject.toml perf/benchmark.py $(ALL_TARGETS)
 	bin/generate_readme
-
-.PHONY: publish
-build: ## Prepare build for publishing.
-	uv build
 
 ##@ C extension
 
