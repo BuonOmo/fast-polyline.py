@@ -274,7 +274,6 @@ def test_encode_empty_iterables():
 	assert polyline.encode(()) == ''
 	assert polyline.encode(iter([])) == ''
 
-
 def test_encode_rejects_non_iterable():
 	with raises(TypeError, match='points must be an iterable'):
 		polyline.encode(42)
@@ -309,6 +308,14 @@ def test_no_leak_encode_generator_error():
 
 def test_decode_empty_string():
 	assert polyline.decode('') == []
+
+
+def test_decode_invalid_character_above_ascii_range():
+	"""A byte with its high bit set (e.g. from non-ASCII input) must be
+	reported as an invalid character, not raise an unrelated OverflowError
+	from the internal error-formatting call."""
+	with raises(ValueError, match='invalid character'):
+		polyline.decode('é', 5)
 
 
 def test_a_variety_of_precisions():

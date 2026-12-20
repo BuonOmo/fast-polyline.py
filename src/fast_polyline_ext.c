@@ -101,7 +101,7 @@ static PyObject *polyline_decode(PyObject *self, PyObject *args) {
 
 		if (chunk < 63 || chunk > 126) {
 			PyErr_Format(PyExc_ValueError, "invalid character '%c'",
-			             (char)chunk);
+			             (unsigned char)chunk);
 			Py_XDECREF(pair[0]);
 			// ary may still have unfilled (NULL) slots past pair_count; that's
 			// fine, list deallocation already Py_XDECREFs every slot safely.
