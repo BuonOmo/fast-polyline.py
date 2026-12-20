@@ -18,7 +18,7 @@ jobs:
     name: Run benchmarks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@main
 
       - uses: ./.github/actions/setup
 

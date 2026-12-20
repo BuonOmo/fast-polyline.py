@@ -13,7 +13,7 @@ jobs:
     name: build sdist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@main
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -44,7 +44,7 @@ jobs:
           - windows-latest # windows x64
           - windows-11-arm # windows arm64
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@main
 
       - name: Build wheels
         uses: pypa/cibuildwheel@v3.2.1
