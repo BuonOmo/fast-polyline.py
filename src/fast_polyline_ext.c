@@ -1,5 +1,6 @@
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
+#include <limits.h>
 #include <stdint.h>
 
 /* TODO: https://packaging.python.org/en/latest/tutorials/packaging-projects/ */
@@ -51,26 +52,54 @@ static inline int _check_precision(int precision) {
 	return 1;
 }
 
-// Wrapper around PyArg_ParseTuple that sets an error message.
-static inline int _check_args(PyObject *args, const char *fmt, ...) {
-	// Passing through variadic arguments is not that easy in C.
-	// Here's some information on the topic:
-	// https://c-faq.com/varargs/handoff.html
-	va_list argp;
-	va_start(argp, fmt);
-	int ret = PyArg_VaParse(args, fmt, argp);
-	va_end(argp);
-	if (!ret) PyErr_SetString(PyExc_TypeError, "invalid arguments");
-	return ret;
+// Reports the same generic message that _check_args (PyArg_VaParse-based)
+// used to produce for *any* argument-parsing failure (wrong arity, wrong
+// types, conversion overflow, ...), discarding whatever more specific
+// error a lower-level call may have set.
+static inline void _invalid_arguments(void) {
+	PyErr_SetString(PyExc_TypeError, "invalid arguments");
+}
+
+// Converts obj to a C int the same way PyArg_ParseTuple's "i" format does
+// (accepting anything implementing __index__, via PyLong_AsLong), range
+// checked against INT_MIN/INT_MAX. Returns 0 on failure without setting a
+// specific error; callers report the single generic _invalid_arguments()
+// message instead, matching prior behavior.
+static inline int _as_c_int(PyObject *obj, int *out) {
+	long value = PyLong_AsLong(obj);
+	if (value == -1 && PyErr_Occurred()) return 0;
+	if (value < INT_MIN || value > INT_MAX) return 0;
+	*out = (int)value;
+	return 1;
 }
 
 // polyline.decode(polyline, precision)
-static PyObject *polyline_decode(PyObject *self, PyObject *args) {
-	const char *polyline;
+static PyObject *polyline_decode(PyObject *self, PyObject *const *args,
+                                 Py_ssize_t nargs) {
+	if (nargs != 2 || !PyUnicode_Check(args[0])) {
+		_invalid_arguments();
+		return NULL;
+	}
+	Py_ssize_t len;
+	// Borrowed pointer into the str object's cached UTF-8 representation;
+	// valid as long as args[0] (owned by the caller's argument tuple) is
+	// alive, which covers this whole function call.
+	const char *polyline = PyUnicode_AsUTF8AndSize(args[0], &len);
+	if (polyline == NULL) {
+		// Same fallback as before: encoding failures (e.g. lone surrogates)
+		// are reported with the same generic message as any other
+		// argument-parsing failure, instead of a UnicodeEncodeError.
+		_invalid_arguments();
+		return NULL;
+	}
 	int precision;
-	if (!_check_args(args, "si", &polyline, &precision)) return NULL;
+	if (!_as_c_int(args[1], &precision)) {
+		_invalid_arguments();
+		return NULL;
+	}
 	if (!_check_precision(precision)) return NULL;
 	double precision_value = _fast_pow10(precision);
+	const char *end = polyline + len;
 
 	// Count how many (lat, lng) pairs this polyline will decode into, so the
 	// result list can be allocated exactly once instead of growing it (and
@@ -82,7 +111,8 @@ static PyObject *polyline_decode(PyObject *self, PyObject *args) {
 	// bails out on that same invalid character), so it's always a safe
 	// upper bound, and an exact count for well-formed input.
 	size_t num_count = 0;
-	for (const unsigned char *p = (const unsigned char *)polyline; *p; p++) {
+	for (const unsigned char *p = (const unsigned char *)polyline;
+	     p < (const unsigned char *)end; p++) {
 		if (!((*p - 63) & 0x20)) num_count++;
 	}
 	Py_ssize_t num_pairs = (Py_ssize_t)(num_count / 2);
@@ -95,9 +125,12 @@ static PyObject *polyline_decode(PyObject *self, PyObject *args) {
 	int64_t delta = 0;
 	PyObject *pair[2] = {NULL, NULL};
 	double latlng[2] = {0.0, 0.0};
-	// Loops until end of string nul character is encountered.
-	while (*polyline) {
-		int64_t chunk = *polyline++;
+	// Loops until every byte of the (explicitly sized) string is consumed.
+	// A str with an embedded null byte is therefore not silently truncated:
+	// the null byte itself falls outside [63, 126] and is reported as an
+	// invalid character, just like any other out-of-range byte.
+	while (polyline < end) {
+		int64_t chunk = (unsigned char)*polyline++;
 
 		if (chunk < 63 || chunk > 126) {
 			PyErr_Format(PyExc_ValueError, "invalid character '%c'",
@@ -169,11 +202,19 @@ static inline uint8_t _polyline_encode_number(char *chunks, int64_t number) {
 }
 
 // polyline.encode(points, precision=5)
-static PyObject *polyline_encode(PyObject *self, PyObject *args) {
-	PyObject *ary;
+static PyObject *polyline_encode(PyObject *self, PyObject *const *args,
+                                 Py_ssize_t nargs) {
+	if (nargs != 2) {
+		_invalid_arguments();
+		return NULL;
+	}
+	PyObject *ary = args[0];
 	// Dynamically checked for [0; 13] inclusion.
 	int precision;
-	if (!_check_args(args, "Oi", &ary, &precision)) return NULL;
+	if (!_as_c_int(args[1], &precision)) {
+		_invalid_arguments();
+		return NULL;
+	}
 	if (!_check_precision(precision)) return NULL;
 	double precision_value = _fast_pow10(precision);
 	// PySequence_Fast returns a new reference to the argument itself when it
@@ -281,9 +322,10 @@ error:
 	return NULL;
 }
 
-static PyMethodDef methods[] = {{"decode", polyline_decode, METH_VARARGS, ""},
-                                {"encode", polyline_encode, METH_VARARGS, ""},
-                                {NULL, NULL, 0, NULL}};
+static PyMethodDef methods[] = {
+    {"decode", (PyCFunction)(void (*)(void))polyline_decode, METH_FASTCALL, ""},
+    {"encode", (PyCFunction)(void (*)(void))polyline_encode, METH_FASTCALL, ""},
+    {NULL, NULL, 0, NULL}};
 
 static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, "fast_polyline_ext",
                                     "", -1, methods};
