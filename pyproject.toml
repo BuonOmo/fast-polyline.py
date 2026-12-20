@@ -7,6 +7,21 @@ keywords = ["compression", "geometry", "polyline"]
 version = "0.3.1"
 readme = "README.md"
 requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3.x",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/BuonOmo/fast-polyline.py"
+Repository = "https://github.com/BuonOmo/fast-polyline.py.git"
+Issues = "https://github.com/BuonOmo/fast-polyline.py/issues"
+Changelog = "https://github.com/BuonOmo/fast-polyline.py/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["setuptools >= 77.0.3"]
