@@ -1,5 +1,7 @@
 # Fast Polylines
 
+[![Build Status](https://img.shields.io/github/actions/workflow/status/BuonOmo/fast-polyline.py/test.yml?branch=main)](https://github.com/BuonOmo/fast-polyline.py/actions/workflows/test.yml)
+[![PyPI](https://img.shields.io/pypi/v/fast_polyline.svg)](https://pypi.org/project/fast_polyline/)
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/BuonOmo/fast-polyline.py?utm_source=badge)
 
 Implementation of the [Google polyline algorithm][algorithm].
