@@ -12,24 +12,23 @@ Up to 79x faster than the [polyline package][polyline].
 
 `make bench` made on a Apple M1 computer.
 
-uv sync --reinstall-package fast_polyline
 
 ### encode
 
 ```
-fast_polyline:	0.68957ns
-polyline-rs:	1.3073ns
-polyline:	55.0ns
+fast_polyline:	0.69846ns
+polyline-rs:	1.5469ns
+polyline:	55.716ns
 fast_polyline is 79.8 times faster.
 ```
 
 ### decode
 
 ```
-fast_polyline:	1.8117ns
-polyline-rs:	1.7567ns
-polyline:	34.503ns
-fast_polyline is 19.0 times faster.
+fast_polyline:	2.4852ns
+polyline-rs:	3.2495ns
+polyline:	36.017ns
+fast_polyline is 14.5 times faster.
 ```
 
 
@@ -42,7 +41,7 @@ pip install fast_polyline
 or in your `requirements.txt`:
 
 ```ruby
-fast_polyline~=0.3.1
+fast_polyline~=0.4.0
 ```
 
 ## Usage

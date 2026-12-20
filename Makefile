@@ -39,8 +39,11 @@ bench: ext ## Run the benchmark
 	@$(PYTHON) perf/benchmark.py
 
 .PHONY: bump
-bump: README.md ## Bump version and update changelog
+bump: ## Bump version and update changelog
 	$(PYTHON) -m commitizen bump
+	bin/generate_readme
+	git add README.md
+	git commit --amend --no-edit
 
 README.md: bin/generate_readme bin/resources/README.md.in pyproject.toml perf/benchmark.py $(ALL_TARGETS)
 	bin/generate_readme
@@ -48,7 +51,7 @@ README.md: bin/generate_readme bin/resources/README.md.in pyproject.toml perf/be
 ##@ C extension
 
 src/fast_polyline_ext.*.so: $(ALL_TARGETS)
-	uv sync --reinstall-package fast_polyline
+	@uv sync --reinstall-package fast_polyline
 
 .PHONY: ext
 ext: src/fast_polyline_ext.*.so ## Compiles the C extension
