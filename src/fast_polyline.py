@@ -25,10 +25,14 @@ encoded/decoded. It may be from 1 to 13 decimal digits. However,
         :alt: Coordinate Precision explained by XKC
 """
 
+from typing import List, Tuple, Union
+
 import fast_polyline_ext
 
+Coordinates = Union[List[Tuple[float, float]], List[List[float]]]
 
-def encode(coordinates, precision=5):
+
+def encode(coordinates: Coordinates, precision: int = 5) -> str:
 	"""
 	Encode a list of (lat, lng) coordinates
 	into a Polyline
@@ -36,7 +40,7 @@ def encode(coordinates, precision=5):
 	return fast_polyline_ext.encode(coordinates, precision)
 
 
-def decode(polyline, precision=5):
+def decode(polyline: str, precision: int = 5) -> List[Tuple[float, float]]:
 	"""
 	Decode a Polyline into a list of (lat, lng)
 	coordinate tuples

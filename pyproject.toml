@@ -15,6 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.x",
     "Topic :: Scientific/Engineering :: GIS",
     "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
 ]
 
 [project.urls]
