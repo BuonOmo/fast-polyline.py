@@ -14,8 +14,8 @@ import fast_polyline
 
 # Reuse the Paris route from the comparison benchmark in perf/benchmark.py.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from perf.benchmark import POINTS as PARIS_POINTS  # noqa: E402
-from perf.benchmark import POLYLINE as PARIS_POLYLINE  # noqa: E402
+from perf.benchmark import POINTS as PARIS_POINTS
+from perf.benchmark import POLYLINE as PARIS_POLYLINE
 
 OFFICIAL_POINTS = [(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
 OFFICIAL_POLYLINE = '_p~iF~ps|U_ulLnnqC_mqNvxq`@'
