@@ -197,7 +197,7 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 	size_t alloc_size = chunk_size * len;
 	dbg("allocated size: %u * 2 * %lu = %lu\n", MAX_ENCODED_CHUNKS(precision),
 	    len, alloc_size);
-	char *chunks = alloc_size ? malloc(alloc_size * sizeof(char)) : NULL;
+	char *chunks = alloc_size ? PyMem_Malloc(alloc_size * sizeof(char)) : NULL;
 	if (alloc_size && chunks == NULL) {
 		Py_DECREF(fast_points);
 		return PyErr_NoMemory();
@@ -268,7 +268,7 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 	assert(chunks_index <= alloc_size);
 	dbg("final chunks_index: %lu\n", chunks_index);
 	PyObject *polyline = PyUnicode_FromStringAndSize(chunks, chunks_index);
-	free(chunks);
+	PyMem_Free(chunks);
 	Py_DECREF(fast_points);
 	return polyline;
 
@@ -276,7 +276,7 @@ points_error:
 	PyErr_SetString(PyExc_TypeError,
 	                "points must be a list of (lat, lng) pairs");
 error:
-	free(chunks);
+	PyMem_Free(chunks);
 	Py_DECREF(fast_points);
 	return NULL;
 }

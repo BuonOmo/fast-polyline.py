@@ -6,7 +6,7 @@
 
 Implementation of the [Google polyline algorithm][algorithm].
 
-Up to 67x faster than the [polyline package][polyline].
+Up to 72x faster than the [polyline package][polyline].
 
 ## Benchmark
 
@@ -16,19 +16,19 @@ Up to 67x faster than the [polyline package][polyline].
 ### encode
 
 ```
-fast_polyline:	0.79991ns
-polyline-rs:	1.2872ns
-polyline:	54.22ns
-fast_polyline is 67.8 times faster.
+fast_polyline:	0.7458ns
+polyline-rs:	1.2823ns
+polyline:	53.87ns
+fast_polyline is 72.2 times faster.
 ```
 
 ### decode
 
 ```
-fast_polyline:	1.9661ns
-polyline-rs:	1.763ns
-polyline:	34.507ns
-fast_polyline is 17.6 times faster.
+fast_polyline:	1.9424ns
+polyline-rs:	1.7173ns
+polyline:	34.368ns
+fast_polyline is 17.7 times faster.
 ```
 
 
