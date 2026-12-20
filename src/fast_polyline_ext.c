@@ -176,31 +176,43 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 	if (!_check_args(args, "Oi", &ary, &precision)) return NULL;
 	if (!_check_precision(precision)) return NULL;
 	double precision_value = _fast_pow10(precision);
-	if (!PyList_Check(ary)) {
-		PyErr_SetString(PyExc_TypeError, "points must be a list");
-		return NULL;
-	}
+	// PySequence_Fast returns a new reference to the argument itself when it
+	// is already a list or tuple, and otherwise materializes any other
+	// iterable (generator, set, deque...) into a list once, so we know its
+	// length upfront to size the output buffer.
+	PyObject *fast_points =
+	    PySequence_Fast(ary, "points must be an iterable of (lat, lng) pairs");
+	if (fast_points == NULL) return NULL;
 
-	size_t len = PyList_Size(ary);
+	size_t len = PySequence_Fast_GET_SIZE(fast_points);
 	uint64_t i;
 	int64_t prev_pair[2] = {0, 0};
 
 	size_t chunk_size = (size_t)MAX_ENCODED_CHUNKS(precision) * 2;
 	if (len != 0 && chunk_size > SIZE_MAX / len) {
 		PyErr_SetString(PyExc_OverflowError, "points list too large to encode");
+		Py_DECREF(fast_points);
 		return NULL;
 	}
 	size_t alloc_size = chunk_size * len;
 	dbg("allocated size: %u * 2 * %lu = %lu\n", MAX_ENCODED_CHUNKS(precision),
 	    len, alloc_size);
 	char *chunks = alloc_size ? malloc(alloc_size * sizeof(char)) : NULL;
-	if (alloc_size && chunks == NULL) return PyErr_NoMemory();
+	if (alloc_size && chunks == NULL) {
+		Py_DECREF(fast_points);
+		return PyErr_NoMemory();
+	}
 	size_t chunks_index = 0;
 	dbg("ary.len: %lu\n", len);
 	for (i = 0; i < len; i++) {
-		// ary was already confirmed to be a list and i < len, so this is
-		// safe and skips PyList_GetItem's redundant bounds check.
-		PyObject *current_pair = PyList_GET_ITEM(ary, i);
+		// Converting a pair below may run arbitrary Python code (when it is a
+		// custom iterable) that could shrink the points sequence, so make
+		// sure we never read past its current end.
+		if ((Py_ssize_t)i >= PySequence_Fast_GET_SIZE(fast_points)) {
+			goto points_error;
+		}
+		PyObject *current_pair = PySequence_Fast_GET_ITEM(fast_points, i);
+		Py_INCREF(current_pair);
 		uint8_t j;
 		// PySequence_Fast only copies into a new list when current_pair isn't
 		// already a list/tuple; for the common list-of-lists/tuples inputs it
@@ -209,6 +221,7 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 		// 2-item tuple for list inputs.
 		PyObject *fast_pair = PySequence_Fast(
 		    current_pair, "points must be a list of (lat, lng) pairs");
+		Py_DECREF(current_pair);
 		if (fast_pair == NULL) goto error;
 		if (PySequence_Fast_GET_SIZE(fast_pair) != 2) {
 			Py_DECREF(fast_pair);
@@ -233,8 +246,7 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 				coord = PyLong_AsDouble(current_coord);
 				if (coord == -1.0 && PyErr_Occurred()) {
 					Py_DECREF(fast_pair);
-					free(chunks);
-					return NULL;
+					goto error;
 				}
 			}
 			if (-180.0 > coord || coord > 180.0) {
@@ -253,10 +265,11 @@ static PyObject *polyline_encode(PyObject *self, PyObject *args) {
 		Py_DECREF(fast_pair);
 	}
 
-	assert(chunks_index < alloc_size);
+	assert(chunks_index <= alloc_size);
 	dbg("final chunks_index: %lu\n", chunks_index);
 	PyObject *polyline = PyUnicode_FromStringAndSize(chunks, chunks_index);
 	free(chunks);
+	Py_DECREF(fast_points);
 	return polyline;
 
 points_error:
@@ -264,6 +277,7 @@ points_error:
 	                "points must be a list of (lat, lng) pairs");
 error:
 	free(chunks);
+	Py_DECREF(fast_points);
 	return NULL;
 }
 

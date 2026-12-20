@@ -258,6 +258,55 @@ def test_encode_empty_list():
 	assert polyline.encode([]) == ''
 
 
+def test_encode_accepts_any_iterable():
+	tuples = [(40.641, -8.654), (40.641, -8.656), (40.642, -8.656)]
+	expected = polyline.encode(tuples)
+
+	assert polyline.encode(tuple(tuples)) == expected
+	assert polyline.encode(iter(tuples)) == expected
+	assert polyline.encode(p for p in tuples) == expected
+	assert polyline.encode((lat, lng) for lat, lng in tuples) == expected
+	assert polyline.encode(list(map(iter, tuples))) == expected
+	assert polyline.encode(map(iter, tuples)) == expected
+
+
+def test_encode_empty_iterables():
+	assert polyline.encode(()) == ''
+	assert polyline.encode(iter([])) == ''
+
+
+def test_encode_rejects_non_iterable():
+	with raises(TypeError, match='points must be an iterable'):
+		polyline.encode(42)
+
+
+def test_encode_generator_error_propagates():
+	def gen():
+		yield (40.641, -8.654)
+		raise RuntimeError('boom')
+
+	with raises(RuntimeError, match='boom'):
+		polyline.encode(gen())
+
+
+def test_no_leak_encode_generator():
+	points = [(40.641, -8.654), (40.641, -8.656), (40.642, -8.656)]
+
+	def run():
+		e = polyline.encode(p for p in points)
+		assert isinstance(e, str)
+
+	_assert_no_leaked_blocks(run)
+
+
+def test_no_leak_encode_generator_error():
+	def run():
+		with raises(TypeError, match=r'points must be a list of \(lat, lng\) pairs'):
+			polyline.encode(p for p in [(40.641, -8.654), (1, None)])
+
+	_assert_no_leaked_blocks(run)
+
+
 def test_decode_empty_string():
 	assert polyline.decode('') == []
 

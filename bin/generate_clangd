@@ -9,7 +9,7 @@ include = sysconfig.get_path('include')
 
 clangd_config = f"""CompileFlags:
   Add:
-	- -I{include}
+    - -I{include}
 """
 
 with open(here.parent / '.clangd', 'w') as f:
