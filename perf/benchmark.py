@@ -43,13 +43,10 @@ def bench(title, method, arg):
 	else:
 		print(f'\n# {title}\n')
 
-	fp_ms = 1_000 * timeit.timeit(
-		lambda: getattr(fast_polyline, method)(arg), number=10_000
-	)
-	p_ms = 1_000 * timeit.timeit(lambda: getattr(polyline, method)(arg), number=10_000)
-	prs_ms = 1_000 * timeit.timeit(
-		lambda: getattr(polyline_rs, method + '_latlon')(arg), number=10_000
-	)
+	fp_ms, p_ms, prs_ms = [
+		1_000 * timeit.timeit(lambda: getattr(lib, method)(arg), number=10_000)
+		for lib in (fast_polyline, polyline, polyline_rs)
+	]
 
 	if not is_tty:
 		print('```')
