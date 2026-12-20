@@ -52,8 +52,6 @@ Default precision is `5` decimals, to use a precision of `6`:
 The precision max is `13`. And I advise against using it
 since [it is already way too precise][xkcd].
 
-`Encoder` and `Decoder` modules are deprec
-
 ## Contributing
 
 ```bash
@@ -61,7 +59,7 @@ git clone git@github.com:BuonOmo/fast-polyline.py
 cd fast-polyline.py
 make # show all commands you might need
 # Implement a feature, resolve a bug...
-make lint
+make format
 make test
 git commit "feat: respect conventional commits"
 # Make a PR

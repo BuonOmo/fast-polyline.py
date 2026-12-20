@@ -4,7 +4,7 @@
 
 Implementation of the [Google polyline algorithm][algorithm].
 
-Up to 39x faster than the [polyline package][polyline].
+Up to 82x faster than the [polyline package][polyline].
 
 ## Benchmark
 
@@ -14,19 +14,19 @@ Up to 39x faster than the [polyline package][polyline].
 ### encode
 
 ```
-fast_polyline:	16.315ms
-polyline-rs:	13.463ms
-polyline:	640.82ms
-fast_polyline is 39.3 times faster.
+fast_polyline:	6.5857ms
+polyline-rs:	13.215ms
+polyline:	540.51ms
+fast_polyline is 82.1 times faster.
 ```
 
 ### decode
 
 ```
-fast_polyline:	20.392ms
-polyline-rs:	18.119ms
-polyline:	343.83ms
-fast_polyline is 16.9 times faster.
+fast_polyline:	20.115ms
+polyline-rs:	18.047ms
+polyline:	343.11ms
+fast_polyline is 17.1 times faster.
 ```
 
 
@@ -70,8 +70,6 @@ Default precision is `5` decimals, to use a precision of `6`:
 The precision max is `13`. And I advise against using it
 since [it is already way too precise][xkcd].
 
-`Encoder` and `Decoder` modules are deprec
-
 ## Contributing
 
 ```bash
@@ -79,7 +77,7 @@ git clone git@github.com:BuonOmo/fast-polyline.py
 cd fast-polyline.py
 make # show all commands you might need
 # Implement a feature, resolve a bug...
-make lint
+make format
 make test
 git commit "feat: respect conventional commits"
 # Make a PR
